@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhasabah Musafir: Nilai, Fikir dan Bertindak!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js untuk muzik latar yang tenang & kesan bunyi -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts moden & sesuai untuk jurnal musafir Tahun 5 -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #ecfdf5 35%, #fefce8 70%, #fff7ed 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-fredoka {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Butang interaktif bergaya 3D kemas */
+        .btn-adventure {
+            transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 5px 0 rgba(15, 23, 42, 0.14);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+        }
+        .btn-adventure:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(15, 23, 42, 0.14);
+        }
+        .btn-adventure:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(15, 23, 42, 0.14);
+        }
+
+        /* Animasi terapung lembut */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatGentle 3.8s ease-in-out infinite;
+        }
+
+        /* Animasi baris ikrar berperingkat */
+        @keyframes revealStep {
+            0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .ikrar-clause {
+            opacity: 0;
+            transition: all 0.35s ease;
+        }
+        .ikrar-clause.shown {
+            animation: revealStep 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .ikrar-clause.speaking {
+            background-color: #fef08a !important;
+            border-color: #f59e0b !important;
+            transform: scale(1.015);
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+        }
+
+        /* Animasi lencana khas */
+        @keyframes medalReveal {
+            0% { transform: scale(0.6) rotate(-6deg); opacity: 0; }
+            75% { transform: scale(1.05) rotate(1.5deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .animate-medal {
+            animation: medalReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Konfeti bintang pencapaian */
+        @keyframes burstSparkle {
+            0% { transform: translate(0, 0) scale(0.6) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(320deg); opacity: 0; }
+        }
+        .sparkle-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: burstSparkle 1.3s ease-out forwards;
+        }
+
+        /* Gaya buku jurnal & garis nota */
+        .journal-paper {
+            background-image: linear-gradient(to bottom, transparent 96%, rgba(148, 163, 184, 0.14) 97%);
+            background-size: 100% 2rem;
+        }
+
+        /* Kad pilihan skala & cabaran 7 hari */
+        .select-card {
+            transition: all 0.2s ease;
+            border: 3px solid #e2e8f0;
+        }
+        .select-card:hover {
+            border-color: #38bdf8;
+            background-color: #f0f9ff;
+        }
+        .select-card.active {
+            border-color: #10b981;
+            background-color: #ecfdf5;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+
+        /* Kanvas tandatangan digital */
+        #signature-pad {
+            touch-action: none;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col items-center justify-between p-3 sm:p-6">
+
+    <!-- =================================================================== -->
+    <!-- KEPALA HALAMAN: TEMA PENGEMBARAAN, KOMPAS & KAWALAN AUDIO           -->
+    <!-- =================================================================== -->
+    <header class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-3xl p-4 sm:px-6 shadow-md border-4 border-sky-200 flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+            <!-- Ikon Kompas Pengembaraan -->
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-500 via-teal-400 to-amber-400 text-white flex items-center justify-center text-2xl sm:text-3xl shadow-sm shrink-0">
+                🧭
+            </div>
+            <div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full border border-sky-300">
+                        Pendidikan Islam Tahun 5
+                    </span>
+                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full border border-amber-300">
+                        Adab Menaiki Kenderaan
+                    </span>
+                </div>
+                <h1 class="text-base sm:text-xl md:text-2xl font-bold text-slate-800 mt-1 leading-tight">
+                    MUHASABAH MUSAFIR: NILAI, FIKIR DAN BERTINDAK!
+                </h1>
+            </div>
+        </div>
+
+        <!-- Kawalan Audio (Muzik Latar & Kesan Bunyi) -->
+        <div class="flex items-center gap-2">
+            <button id="btn-music" onclick="toggleBackgroundMusic()" class="btn-adventure bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold px-3.5 py-2 rounded-2xl flex items-center gap-2 text-xs sm:text-sm">
+                <span id="music-icon" class="text-base">🎵</span>
+                <span id="music-label">Muzik: Tutup</span>
+            </button>
+            <button id="btn-sfx" onclick="toggleSoundEffects()" class="btn-adventure bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-bold px-3.5 py-2 rounded-2xl flex items-center gap-2 text-xs sm:text-sm">
+                <span id="sfx-icon" class="text-base">🔊</span>
+                <span id="sfx-label">Bunyi: Buka</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- PETA PERJALANAN & KEMAJUAN AKTIVITI                                 -->
+    <!-- =================================================================== -->
+    <nav aria-label="Peta Perjalanan Muhasabah" class="w-full max-w-5xl bg-white/90 rounded-2xl p-3 sm:px-6 mb-5 border-2 border-white shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <span class="text-xs sm:text-sm font-extrabold text-slate-600 flex items-center gap-1.5">
+                <span>🗺️</span> Peta Perjalanan Muhasabah:
+            </span>
+            <span id="route-status-label" class="text-xs sm:text-sm font-bold text-sky-700 bg-sky-100 px-3 py-0.5 rounded-full self-start sm:self-auto">
+                Stesen 1 daripada 3: Komitmen Ikrar Kendiri
+            </span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 sm:gap-4">
+            <button onclick="goToStation(1)" id="station-btn-1" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-sky-500 text-white shadow-sm transition-all">
+                <span>1️⃣</span>
+                <span class="truncate">Ikrar Kendiri</span>
+                <span id="badge-done-1" class="hidden">✅</span>
+            </button>
+            <button onclick="goToStation(2)" id="station-btn-2" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-500 transition-all">
+                <span>2️⃣</span>
+                <span class="truncate">Jurnal Refleksi</span>
+                <span id="badge-done-2" class="hidden">✅</span>
+            </button>
+            <button onclick="goToStation(3)" id="station-btn-3" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-500 transition-all">
+                <span>3️⃣</span>
+                <span class="truncate">Penutup & Lencana</span>
+                <span id="badge-done-3" class="hidden">✅</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- KANDUNGAN UTAMA                                                     -->
+    <!-- =================================================================== -->
+    <main class="w-full max-w-5xl flex-grow flex flex-col justify-center">
+
+        <!-- =============================================================== -->
+        <!-- BAHAGIAN 1: IKRAR KENDIRI – KOMITMEN SEORANG MUSAFIR BERADAB    -->
+        <!-- =============================================================== -->
+        <section id="station-1" class="bg-white/95 rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-sky-200">
+            <div class="text-center mb-6">
+                <span class="inline-block bg-sky-100 text-sky-800 font-extrabold px-4 py-1 rounded-full text-xs sm:text-sm mb-2 border border-sky-300">
+                    BAHAGIAN 1: IKRAR KENDIRI
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-800">
+                    KOMITMEN SEORANG MUSAFIR BERADAB 🧭✨
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Ilustrasi Kartun 2D: Murid Lelaki & Perempuan Bertudung Berdiri Yakin Berikrar -->
+                <div class="lg:col-span-5 flex flex-col items-center bg-gradient-to-b from-sky-100 via-emerald-50 to-amber-100 rounded-3xl p-5 border-4 border-white shadow-md">
+                    <svg viewBox="0 0 380 300" class="w-full max-w-[320px] h-auto animate-float" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Awan & Kompas Hiasan Latar -->
+                        <circle cx="65" cy="45" r="18" fill="#ffffff" opacity="0.85"/>
+                        <circle cx="88" cy="40" r="22" fill="#ffffff" opacity="0.85"/>
+                        <circle cx="110" cy="46" r="16" fill="#ffffff" opacity="0.85"/>
+
+                        <circle cx="285" cy="42" r="16" fill="#ffffff" opacity="0.85"/>
+                        <circle cx="306" cy="38" r="20" fill="#ffffff" opacity="0.85"/>
+                        <circle cx="326" cy="45" r="15" fill="#ffffff" opacity="0.85"/>
+
+                        <!-- Simbol Kompas di Tengah Atas -->
+                        <circle cx="190" cy="44" r="22" fill="#fef08a" stroke="#f59e0b" stroke-width="3"/>
+                        <polygon points="190,27 195,44 190,61 185,44" fill="#ef4444"/>
+                        <polygon points="173,44 190,39 207,44 190,49" fill="#0284c7"/>
+                        <circle cx="190" cy="44" r="3" fill="#ffffff"/>
+
+                        <!-- WATAK 1: MURID LELAKI MUSLIM BERDIRI YAKIN BERIKRAR -->
+                        <g transform="translate(30, 68)">
+                            <!-- Badan Baju Melayu Biru Pastel -->
+                            <path d="M35,135 Q75,122 115,135 L125,215 L25,215 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+                            <!-- Sampin Hijau Zamrud -->
+                            <rect x="30" y="185" width="90" height="30" rx="6" fill="#6ee7b7" stroke="#10b981" stroke-width="2"/>
+                            <!-- Lengan Kiri di Pinggang / Sisi dengan Gaya Yakin -->
+                            <path d="M35,142 Q15,165 28,188" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
+                            <circle cx="28" cy="190" r="8" fill="#fed7aa"/>
+                            <!-- Lengan Kanan Mengangkat Ikrar -->
+                            <path d="M115,142 Q132,115 126,84" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
+                            <!-- Tapak Tangan Ikrar -->
+                            <g transform="translate(116, 62)">
+                                <rect x="2" y="10" width="16" height="16" rx="6" fill="#fed7aa" stroke="#fb923c" stroke-width="1.5"/>
+                                <line x1="4" y1="10" x2="4" y2="2" stroke="#fed7aa" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="8" y1="10" x2="8" y2="0" stroke="#fed7aa" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="12" y1="10" x2="12" y2="1" stroke="#fed7aa" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="16" y1="11" x2="16" y2="4" stroke="#fed7aa" stroke-width="3.5" stroke-linecap="round"/>
+                            </g>
+                            <!-- Kepala -->
+                            <circle cx="75" cy="92" r="38" fill="#fed7aa" stroke="#fb923c" stroke-width="2"/>
+                            <!-- Songkok -->
+                            <path d="M40,72 Q75,62 110,72 L105,44 Q75,38 45,44 Z" fill="#1e293b"/>
+                            <path d="M40,72 Q75,65 110,72" fill="none" stroke="#fde047" stroke-width="2"/>
+                            <!-- Mata & Senyuman Yakin -->
+                            <circle cx="62" cy="90" r="4.5" fill="#1e293b"/>
+                            <circle cx="63.5" cy="88.5" r="1.5" fill="#ffffff"/>
+                            <circle cx="88" cy="90" r="4.5" fill="#1e293b"/>
+                            <circle cx="89.5" cy="88.5" r="1.5" fill="#ffffff"/>
+                            <ellipse cx="52" cy="100" rx="6" ry="3.5" fill="#fda4af" opacity="0.65"/>
+                            <ellipse cx="98" cy="100" rx="6" ry="3.5" fill="#fda4af" opacity="0.65"/>
+                            <path d="M64,104 Q75,116 86,104 Z" fill="#f43f5e"/>
+                        </g>
+
+                        <!-- WATAK 2: MURID PEREMPUAN BERTUDUNG BERDIRI YAKIN BERIKRAR -->
+                        <g transform="translate(195, 68)">
+                            <!-- Tudung Oren / Pic Lembut -->
+                            <path d="M25,95 C25,44 125,44 125,95 C130,145 135,182 118,198 C92,208 58,208 32,198 C15,182 20,145 25,95 Z" fill="#fdba74" stroke="#f97316" stroke-width="3"/>
+                            <!-- Baju Kurung Kuning Pastel -->
+                            <path d="M40,168 L110,168 L118,215 L32,215 Z" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+                            <!-- Lengan Kanan Mengangkat Ikrar -->
+                            <path d="M35,155 Q18,125 24,88" fill="none" stroke="#fdba74" stroke-width="14" stroke-linecap="round"/>
+                            <g transform="translate(14, 65)">
+                                <rect x="2" y="10" width="16" height="16" rx="6" fill="#fed7aa" stroke="#fb923c" stroke-width="1.5"/>
+                                <line x1="4" y1="10" x2="4" y2="2" stroke="#fed7aa" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="8" y1="10" x2="8" y2="0" stroke="#fed7aa" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="12" y1="10" x2="12" y2="1" stroke="#fed7aa" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="16" y1="11" x2="16" y2="4" stroke="#fed7aa" stroke-width="3.5" stroke-linecap="round"/>
+                            </g>
+                            <!-- Lengan Kiri di Sisi -->
+                            <path d="M115,155 Q132,175 122,194" fill="none" stroke="#fdba74" stroke-width="14" stroke-linecap="round"/>
+                            <circle cx="122" cy="196" r="8" fill="#fed7aa"/>
+                            <!-- Muka -->
+                            <circle cx="75" cy="95" r="35" fill="#fed7aa"/>
+                            <!-- Pin Tudung Bintang -->
+                            <circle cx="108" cy="68" r="6" fill="#38bdf8"/>
+                            <!-- Mata & Senyuman Yakin -->
+                            <circle cx="62" cy="93" r="4.5" fill="#1e293b"/>
+                            <circle cx="63.5" cy="91.5" r="1.5" fill="#ffffff"/>
+                            <circle cx="88" cy="93" r="4.5" fill="#1e293b"/>
+                            <circle cx="89.5" cy="91.5" r="1.5" fill="#ffffff"/>
+                            <ellipse cx="53" cy="103" rx="6" ry="3.5" fill="#fda4af" opacity="0.65"/>
+                            <ellipse cx="97" cy="103" rx="6" ry="3.5" fill="#fda4af" opacity="0.65"/>
+                            <path d="M65,107 Q75,117 85,107 Z" fill="#f43f5e"/>
+                        </g>
+
+                        <!-- Laluan Tanah -->
+                        <rect x="20" y="280" width="340" height="12" rx="6" fill="#86efac"/>
+                    </svg>
+
+                    <!-- Kawalan Paparan Berperingkat & Audio Bacaan Ikrar -->
+                    <div class="mt-4 flex flex-col w-full gap-2.5">
+                        <button id="btn-read-ikrar" onclick="playIkrarSequence()" class="btn-adventure w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white text-base sm:text-lg font-extrabold py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5">
+                            <span id="read-ikrar-icon" class="text-2xl">🔊</span>
+                            <span id="read-ikrar-label">DENGAR BACAAN IKRAR</span>
+                        </button>
+                        <div class="flex items-center justify-between gap-2 px-1">
+                            <button type="button" onclick="revealNextClause()" class="text-xs sm:text-sm font-extrabold text-emerald-700 hover:text-emerald-900 bg-white px-3 py-1.5 rounded-xl border border-emerald-300 shadow-xs">
+                                ➕ Papar Baris Seterusnya
+                            </button>
+                            <button type="button" onclick="revealAllClauses(true)" class="text-xs sm:text-sm font-bold text-sky-700 hover:text-sky-900 underline">
+                                Papar Semua
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Papan Teks Ikrar & Ruang Tandatangan / Cap Tangan Digital -->
+                <div class="lg:col-span-7 bg-amber-50/90 rounded-3xl p-5 sm:p-6 border-4 border-amber-200 shadow-inner">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-200 pb-3 mb-4">
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-amber-900 flex items-center gap-2">
+                            <span>📜</span> IKRAR MUSAFIR BERADAB
+                        </h3>
+                        <span id="ikrar-progress-badge" class="text-xs font-extrabold bg-amber-200 text-amber-950 px-3 py-1 rounded-full">
+                            Baris 1 / 8
+                        </span>
+                    </div>
+
+                    <p id="clause-0" class="ikrar-clause shown text-base sm:text-lg font-extrabold text-slate-800 mb-3 bg-white p-3 rounded-2xl border-2 border-amber-100">
+                        “Dengan penuh kesedaran dan tanggungjawab, saya berikrar untuk:
+                    </p>
+
+                    <ol class="space-y-2 text-sm sm:text-base font-bold text-slate-800">
+                        <li id="clause-1" class="ikrar-clause bg-white p-2.5 sm:p-3 rounded-2xl border-2 border-sky-100 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-full bg-sky-500 text-white font-extrabold flex items-center justify-center shrink-0 text-xs sm:text-sm mt-0.5">1</span>
+                            <span>Sentiasa merancang perjalanan dengan teliti.</span>
+                        </li>
+                        <li id="clause-2" class="ikrar-clause bg-white p-2.5 sm:p-3 rounded-2xl border-2 border-emerald-100 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-full bg-emerald-500 text-white font-extrabold flex items-center justify-center shrink-0 text-xs sm:text-sm mt-0.5">2</span>
+                            <span>Mengamalkan bacaan Bismillah dan doa menaiki kenderaan.</span>
+                        </li>
+                        <li id="clause-3" class="ikrar-clause bg-white p-2.5 sm:p-3 rounded-2xl border-2 border-amber-100 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-full bg-amber-500 text-white font-extrabold flex items-center justify-center shrink-0 text-xs sm:text-sm mt-0.5">3</span>
+                            <span>Mengutamakan keselamatan diri dan orang lain.</span>
+                        </li>
+                        <li id="clause-4" class="ikrar-clause bg-white p-2.5 sm:p-3 rounded-2xl border-2 border-orange-100 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-full bg-orange-500 text-white font-extrabold flex items-center justify-center shrink-0 text-xs sm:text-sm mt-0.5">4</span>
+                            <span>Menghormati serta membantu golongan yang memerlukan.</span>
+                        </li>
+                        <li id="clause-5" class="ikrar-clause bg-white p-2.5 sm:p-3 rounded-2xl border-2 border-teal-100 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-full bg-teal-500 text-white font-extrabold flex items-center justify-center shrink-0 text-xs sm:text-sm mt-0.5">5</span>
+                            <span>Menjaga kebersihan dan kemudahan pengangkutan awam.</span>
+                        </li>
+                        <li id="clause-6" class="ikrar-clause bg-white p-2.5 sm:p-3 rounded-2xl border-2 border-indigo-100 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-full bg-indigo-500 text-white font-extrabold flex items-center justify-center shrink-0 text-xs sm:text-sm mt-0.5">6</span>
+                            <span>Mengamalkan sikap sabar, berdisiplin dan tidak berebut-rebut.</span>
+                        </li>
+                    </ol>
+
+                    <p id="clause-7" class="ikrar-clause text-sm sm:text-base font-extrabold text-slate-800 mt-3 bg-white p-3 rounded-2xl border-2 border-amber-100">
+                        Saya bertekad untuk menjadi musafir yang beradab, prihatin dan bertanggungjawab serta menjadikan setiap perjalanan sebagai peluang mengamalkan ajaran Islam.”
+                    </p>
+
+                    <!-- Simbol Komitmen Murid: Cap Tangan atau Tandatangan Digital -->
+                    <div class="mt-4 bg-white rounded-2xl p-4 border-2 border-dashed border-sky-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs sm:text-sm font-extrabold text-sky-900">
+                                ✍️ Simbol Komitmen Murid (Tandatangan Digital atau Cap Tangan):
+                            </span>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="stampHandprint()" class="text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-900 px-3 py-1 rounded-lg border border-amber-300">
+                                    🖐️ Cap Tangan
+                                </button>
+                                <button type="button" onclick="clearSignaturePad()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-lg">
+                                    Padam
+                                </button>
+                            </div>
+                        </div>
+                        <div class="relative w-full h-24 bg-sky-50/60 rounded-xl border border-sky-200 overflow-hidden">
+                            <canvas id="signature-pad" class="w-full h-full block"></canvas>
+                            <span id="sig-placeholder" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs sm:text-sm font-semibold text-slate-400">
+                                Lukis tandatangan kamu di sini atau tekan butang “Cap Tangan”
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Butang "SAYA BERIKRAR!" -->
+                    <div class="mt-5 flex flex-col items-center">
+                        <button id="btn-saya-berikrar" onclick="submitIkrar(event)" class="btn-adventure w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-lg sm:text-xl font-extrabold px-9 py-4 rounded-2xl flex items-center justify-center gap-3">
+                            <span class="text-2xl">🖐️</span>
+                            <span>SAYA BERIKRAR!</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animasi Lencana Khas & Mesej Pengesahan Selepas Menekan "SAYA BERIKRAR!" -->
+            <div id="ikrar-medal-banner" class="hidden mt-6 bg-gradient-to-r from-emerald-100 via-sky-50 to-amber-100 border-4 border-emerald-400 rounded-3xl p-5 sm:p-6 text-center animate-medal shadow-lg">
+                <div class="inline-flex items-center justify-center gap-3 bg-white px-5 py-3 rounded-full border-3 border-amber-400 shadow-md mb-3">
+                    <span class="text-4xl">🎖️</span>
+                    <span class="text-3xl">🖐️</span>
+                </div>
+                <h3 class="text-xl sm:text-3xl font-extrabold text-emerald-900 mb-2">
+                    “Komitmen diterima! Buktikan melalui amalan sebenar.”
+                </h3>
+                <p class="text-sm sm:text-base font-bold text-slate-700 mb-4">
+                    Tandatangan dan ikrar kamu telah direkodkan dalam Jurnal Musafir. Mari teruskan muhasabah diri!
+                </p>
+                <button onclick="goToStation(2)" class="btn-adventure bg-amber-400 hover:bg-amber-500 text-amber-950 text-lg sm:text-xl font-extrabold px-8 py-3.5 rounded-2xl inline-flex items-center gap-2">
+                    <span>Buka Jurnal Refleksi</span>
+                    <span>📓➡️</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- BAHAGIAN 2: REFLEKSI – NILAI, FIKIR DAN BERTINDAK!              -->
+        <!-- =============================================================== -->
+        <section id="station-2" class="hidden bg-white/95 rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-amber-200">
+            <!-- Kepala Buku Jurnal / Diari Perjalanan Musafir -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 bg-gradient-to-r from-amber-100 via-orange-50 to-sky-100 rounded-3xl p-5 mb-6 border-4 border-white shadow-sm">
+                <div class="text-center md:text-left">
+                    <span class="inline-block bg-amber-200 text-amber-950 font-extrabold px-3.5 py-1 rounded-full text-xs sm:text-sm mb-1.5">
+                        BAHAGIAN 2: JURNAL & DIARI PERJALANAN MUSAFIR
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-slate-800">
+                        NILAI, FIKIR DAN BERTINDAK! 📓🧭
+                    </h2>
+                    <p class="text-sm sm:text-base font-semibold text-slate-700 mt-1">
+                        Catatkan pemikiran kritis, alasan munasabah dan pelan tindakan kamu dalam keempat-empat halaman jurnal di bawah.
+                    </p>
+                </div>
+
+                <!-- Ilustrasi SVG Diari Perjalanan & Kompas -->
+                <div class="shrink-0">
+                    <svg viewBox="0 0 180 110" class="w-40 sm:w-44 h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="28" y="14" width="104" height="82" rx="12" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+                        <rect x="36" y="20" width="88" height="70" rx="8" fill="#fffbeb"/>
+                        <!-- Penanda Buku -->
+                        <polygon points="105,14 117,14 117,46 111,39 105,46" fill="#ef4444"/>
+                        <!-- Garis Jurnal -->
+                        <line x1="48" y1="38" x2="96" y2="38" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="48" y1="54" x2="110" y2="54" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="48" y1="70" x2="92" y2="70" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Kompas Kecil -->
+                        <circle cx="145" cy="72" r="22" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+                        <circle cx="145" cy="72" r="15" fill="#ffffff"/>
+                        <polygon points="145,60 149,72 145,84 141,72" fill="#f97316"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="space-y-8">
+
+                <!-- ======================================================= -->
+                <!-- REFLEKSI 1: ILMU YANG SAYA PEROLEH                      -->
+                <!-- ======================================================= -->
+                <article id="journal-1" class="journal-paper bg-sky-50/75 rounded-3xl p-5 sm:p-6 border-3 border-sky-200 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="bg-sky-600 text-white font-extrabold px-4 py-1 rounded-full text-xs sm:text-sm">
+                            REFLEKSI 1: ILMU YANG SAYA PEROLEH
+                        </span>
+                        <span id="j1-status" class="text-xs sm:text-sm font-extrabold bg-white text-sky-800 px-3 py-1 rounded-full border border-sky-200">
+                            0 / 4 catatan adab & sebab
+                        </span>
+                    </div>
+                    <p class="text-base sm:text-lg font-extrabold text-slate-800 mb-4">
+                        Arahan: Nyatakan EMPAT adab menaiki kenderaan yang paling penting pada pandangan kamu dan berikan alasan mengapa adab tersebut perlu diamalkan.
+                    </p>
+
+                    <!-- Empat Ruang Jawapan Berasingan -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border-2 border-sky-200 shadow-2xs">
+                            <label for="adab-1" class="block text-xs sm:text-sm font-extrabold text-sky-800 mb-1.5">
+                                1️⃣ Adab pertama dan sebab:
+                            </label>
+                            <textarea id="adab-1" rows="3" oninput="evaluateJournalProgress()" placeholder="Contoh: Membaca doa menaiki kenderaan kerana memohon perlindungan Allah SWT sepanjang perjalanan..." class="w-full rounded-xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none p-2.5 text-sm sm:text-base font-semibold text-slate-800"></textarea>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border-2 border-emerald-200 shadow-2xs">
+                            <label for="adab-2" class="block text-xs sm:text-sm font-extrabold text-emerald-800 mb-1.5">
+                                2️⃣ Adab kedua dan sebab:
+                            </label>
+                            <textarea id="adab-2" rows="3" oninput="evaluateJournalProgress()" placeholder="Tulis adab kedua dan alasan mengapa ia perlu diamalkan..." class="w-full rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none p-2.5 text-sm sm:text-base font-semibold text-slate-800"></textarea>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border-2 border-amber-200 shadow-2xs">
+                            <label for="adab-3" class="block text-xs sm:text-sm font-extrabold text-amber-800 mb-1.5">
+                                3️⃣ Adab ketiga dan sebab:
+                            </label>
+                            <textarea id="adab-3" rows="3" oninput="evaluateJournalProgress()" placeholder="Tulis adab ketiga dan alasan mengapa ia perlu diamalkan..." class="w-full rounded-xl border-2 border-slate-200 focus:border-amber-500 focus:outline-none p-2.5 text-sm sm:text-base font-semibold text-slate-800"></textarea>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border-2 border-orange-200 shadow-2xs">
+                            <label for="adab-4" class="block text-xs sm:text-sm font-extrabold text-orange-800 mb-1.5">
+                                4️⃣ Adab keempat dan sebab:
+                            </label>
+                            <textarea id="adab-4" rows="3" oninput="evaluateJournalProgress()" placeholder="Tulis adab keempat dan alasan mengapa ia perlu diamalkan..." class="w-full rounded-xl border-2 border-slate-200 focus:border-orange-500 focus:outline-none p-2.5 text-sm sm:text-base font-semibold text-slate-800"></textarea>
+                        </div>
+                    </div>
+
+                    <div id="j1-feedback" class="hidden mt-4 p-3.5 rounded-2xl bg-white border-2 border-emerald-300 text-sm sm:text-base font-bold text-emerald-900 flex items-center gap-2.5">
+                        <span class="text-2xl">🌟</span>
+                        <span>Syabas! Kamu telah berjaya menghuraikan empat adab penting beserta sebab yang munasabah.</span>
+                    </div>
+                </article>
+
+                <!-- ======================================================= -->
+                <!-- REFLEKSI 2: JIKA SAYA BERADA DALAM SITUASI INI...       -->
+                <!-- ======================================================= -->
+                <article id="journal-2" class="journal-paper bg-orange-50/75 rounded-3xl p-5 sm:p-6 border-3 border-orange-200 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="bg-orange-500 text-white font-extrabold px-4 py-1 rounded-full text-xs sm:text-sm">
+                            REFLEKSI 2: JIKA SAYA BERADA DALAM SITUASI INI...
+                        </span>
+                        <span id="j2-status" class="text-xs sm:text-sm font-extrabold bg-white text-orange-800 px-3 py-1 rounded-full border border-orange-200">
+                            0 / 3 persoalan dijawab
+                        </span>
+                    </div>
+
+                    <!-- Kotak Situasi & Ilustrasi Kartun 2D -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-white rounded-2xl p-4 sm:p-5 border-2 border-orange-200 mb-5">
+                        <!-- Ilustrasi Situasi di Dalam Bas -->
+                        <div class="lg:col-span-5 bg-gradient-to-b from-sky-100 to-amber-50 rounded-2xl p-3 border-2 border-sky-100">
+                            <svg viewBox="0 0 340 200" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Dinding Dalam Bas & Tingkap -->
+                                <rect x="10" y="10" width="320" height="180" rx="16" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3"/>
+                                <rect x="25" y="22" width="135" height="65" rx="10" fill="#bae6fd" stroke="#7dd3fc" stroke-width="2"/>
+                                <rect x="180" y="22" width="135" height="65" rx="10" fill="#bae6fd" stroke="#7dd3fc" stroke-width="2"/>
+                                <!-- Tiang Pemegang Bas -->
+                                <line x1="168" y1="10" x2="168" y2="190" stroke="#94a3b8" stroke-width="5"/>
+
+                                <!-- Tempat Duduk Bas (Kiri) -->
+                                <rect x="28" y="118" width="68" height="55" rx="8" fill="#3b82f6"/>
+                                <rect x="24" y="105" width="18" height="68" rx="6" fill="#1d4ed8"/>
+
+                                <!-- Murid Duduk (Mengajak Duduk) -->
+                                <g transform="translate(38, 72)">
+                                    <circle cx="28" cy="25" r="18" fill="#fed7aa"/>
+                                    <path d="M12,16 Q28,10 44,16 L41,4 Q28,0 15,4 Z" fill="#1e293b"/>
+                                    <circle cx="23" cy="24" r="2.5" fill="#1e293b"/>
+                                    <circle cx="34" cy="24" r="2.5" fill="#1e293b"/>
+                                    <path d="M14,44 L44,44 L52,75 L14,75 Z" fill="#34d399"/>
+                                    <!-- Tangan melambai mengajak duduk -->
+                                    <path d="M42,50 L62,42" stroke="#34d399" stroke-width="8" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- Warga Emas Berdiri Memegang Tiang -->
+                                <g transform="translate(132, 52)">
+                                    <circle cx="34" cy="28" r="19" fill="#fed7aa"/>
+                                    <!-- Kopiah Putih -->
+                                    <path d="M17,18 Q34,10 51,18 L48,7 Q34,3 20,7 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <!-- Cermin Mata & Misai Putih -->
+                                    <circle cx="28" cy="27" r="4.5" fill="none" stroke="#475569" stroke-width="1.5"/>
+                                    <circle cx="40" cy="27" r="4.5" fill="none" stroke="#475569" stroke-width="1.5"/>
+                                    <path d="M26,37 Q34,34 42,37" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                                    <!-- Baju Warga Emas -->
+                                    <path d="M14,50 L54,50 L58,125 L10,125 Z" fill="#fde047" stroke="#eab308" stroke-width="2"/>
+                                    <!-- Tangan memegang tiang -->
+                                    <path d="M18,62 L35,62" stroke="#fde047" stroke-width="9" stroke-linecap="round"/>
+                                    <circle cx="36" cy="62" r="5" fill="#fed7aa"/>
+                                </g>
+
+                                <!-- Penumpang Membuang Sampah (Kanan) -->
+                                <g transform="translate(230, 74)">
+                                    <rect x="20" y="45" width="60" height="52" rx="8" fill="#3b82f6"/>
+                                    <circle cx="48" cy="24" r="17" fill="#fed7aa"/>
+                                    <path d="M33,44 L65,44 L70,75 L28,75 Z" fill="#fb923c"/>
+                                    <!-- Tangan menjatuhkan sampah -->
+                                    <path d="M32,52 L14,62" stroke="#fb923c" stroke-width="8" stroke-linecap="round"/>
+                                    <!-- Kertas Sampah Terjatuh di Lantai -->
+                                    <polygon points="8,88 16,84 20,92 11,95" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+                                    <polygon points="18,102 25,99 27,106 19,108" fill="#fca5a5" stroke="#ef4444" stroke-width="1"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Teks Situasi -->
+                        <div class="lg:col-span-7">
+                            <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-orange-100 text-orange-800 px-3 py-1 rounded-full mb-2">
+                                🚌 Kajian Kes & Dilema Akhlak
+                            </span>
+                            <p class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed bg-orange-50/70 p-4 rounded-2xl border border-orange-200">
+                                “Kamu menaiki bas bersama keluarga. Seorang warga emas berdiri kerana semua tempat duduk telah dipenuhi. Pada masa yang sama, kamu melihat seorang penumpang membuang sampah di dalam bas. Rakan kamu pula mengajak kamu duduk di tempat tersebut dan berpura-pura tidak melihat perkara itu.”
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 3 Soalan Pemikiran Kritis -->
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-2xl border-2 border-orange-200">
+                            <label for="sit-1" class="block text-sm sm:text-base font-extrabold text-slate-800 mb-1.5">
+                                1. Apakah tindakan yang akan kamu ambil?
+                            </label>
+                            <textarea id="sit-1" rows="2" oninput="evaluateJournalProgress()" placeholder="Nyatakan tindakan bijak dan beradab yang akan kamu lakukan..." class="w-full rounded-xl border-2 border-slate-200 focus:border-orange-500 focus:outline-none p-2.5 text-sm sm:text-base font-semibold text-slate-800"></textarea>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border-2 border-orange-200">
+                            <label for="sit-2" class="block text-sm sm:text-base font-extrabold text-slate-800 mb-1.5">
+                                2. Mengapakah kamu memilih tindakan tersebut?
+                            </label>
+                            <textarea id="sit-2" rows="2" oninput="evaluateJournalProgress()" placeholder="Berikan sebab atau nilai Islam yang mendasari pilihan kamu..." class="w-full rounded-xl border-2 border-slate-200 focus:border-orange-500 focus:outline-none p-2.5 text-sm sm:text-base font-semibold text-slate-800"></textarea>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border-2 border-orange-200">
+                            <label for="sit-3" class="block text-sm sm:text-base font-extrabold text-slate-800 mb-1.5">
+                                3. Apakah kesan tindakan kamu terhadap orang lain dan perjalanan tersebut?
+                            </label>
+                            <textarea id="sit-3" rows="2" oninput="evaluateJournalProgress()" placeholder="Jelaskan kesan positif kepada warga emas, rakan, penumpang lain dan suasana perjalanan..." class="w-full rounded-xl border-2 border-slate-200 focus:border-orange-500 focus:outline-none p-2.5 text-sm sm:text-base font-semibold text-slate-800"></textarea>
+                        </div>
+                    </div>
+
+                    <div id="j2-feedback" class="hidden mt-4 p-3.5 rounded-2xl bg-white border-2 border-emerald-300 text-sm sm:text-base font-bold text-emerald-900 flex items-center gap-2.5">
+                        <span class="text-2xl">💡</span>
+                        <span>Keputusan yang matang! Mengutamakan warga emas, menjaga kebersihan dan berani menegur secara berhemah mencerminkan akhlak Muslim sejati.</span>
+                    </div>
+                </article>
+
+                <!-- ======================================================= -->
+                <!-- REFLEKSI 3: NILAI DAN MUHASABAH DIRI                    -->
+                <!-- ======================================================= -->
+                <article id="journal-3" class="journal-paper bg-amber-50/75 rounded-3xl p-5 sm:p-6 border-3 border-amber-200 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="bg-amber-500 text-white font-extrabold px-4 py-1 rounded-full text-xs sm:text-sm">
+                            REFLEKSI 3: NILAI DAN MUHASABAH DIRI
+                        </span>
+                        <span id="j3-status" class="text-xs sm:text-sm font-extrabold bg-white text-amber-800 px-3 py-1 rounded-full border border-amber-200">
+                            Belum dilengkapkan
+                        </span>
+                    </div>
+
+                    <p class="text-base sm:text-lg font-extrabold text-slate-800 mb-4">
+                        “Selepas mempelajari lapan adab menaiki kenderaan, sejauh manakah kamu telah mengamalkannya dalam kehidupan seharian?”
+                    </p>
+
+                    <!-- Skala Penilaian Kendiri -->
+                    <div id="scale-options" class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
+                        <!-- Dijana oleh JavaScript -->
+                    </div>
+
+                    <!-- Maklum Balas Positif Skala -->
+                    <div id="scale-feedback" class="hidden mb-5 p-3.5 rounded-2xl bg-white border-2 border-amber-300 text-sm sm:text-base font-bold text-amber-950 flex items-center gap-2.5">
+                        <span id="scale-fb-icon" class="text-2xl">🌟</span>
+                        <span id="scale-fb-text"></span>
+                    </div>
+
+                    <!-- Soalan Tambahan -->
+                    <div class="bg-white p-4 rounded-2xl border-2 border-amber-200">
+                        <label for="attitude-improve" class="block text-sm sm:text-base font-extrabold text-slate-800 mb-1.5">
+                            “Apakah satu sikap yang perlu kamu perbaiki untuk menjadi musafir yang lebih beradab?”
+                        </label>
+                        <input type="text" id="attitude-improve" oninput="evaluateJournalProgress()" placeholder="Contoh: Saya perlu lebih sabar dan tidak tergesa-gesa ketika menaiki bas..." class="w-full rounded-xl border-2 border-slate-200 focus:border-amber-500 focus:outline-none px-3.5 py-2.5 text-sm sm:text-base font-semibold text-slate-800" maxlength="160">
+                    </div>
+                </article>
+
+                <!-- ======================================================= -->
+                <!-- REFLEKSI 4: CABARAN AMALAN SAYA                         -->
+                <!-- ======================================================= -->
+                <article id="journal-4" class="journal-paper bg-emerald-50/75 rounded-3xl p-5 sm:p-6 border-3 border-emerald-200 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="bg-emerald-600 text-white font-extrabold px-4 py-1 rounded-full text-xs sm:text-sm">
+                            REFLEKSI 4: CABARAN AMALAN SAYA
+                        </span>
+                        <span id="j4-status" class="text-xs sm:text-sm font-extrabold bg-white text-emerald-800 px-3 py-1 rounded-full border border-emerald-200">
+                            0 amalan ditanda
+                        </span>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-2xl p-4 mb-4 shadow-xs">
+                        <h3 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+                            <span>🗓️</span> “7 HARI MENJADI MUSAFIR BERADAB!”
+                        </h3>
+                        <p class="text-xs sm:text-sm font-semibold text-emerald-50 mt-1">
+                            Pilih amalan yang ingin kamu laksanakan dalam kehidupan seharian sepanjang tujuh hari akan datang.
+                        </p>
+                    </div>
+
+                    <!-- Senarai Pilihan Yang Boleh Ditanda -->
+                    <div id="challenge-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+                        <!-- Dijana oleh JavaScript -->
+                    </div>
+
+                    <!-- Ruang Tindakan Tambahan -->
+                    <div class="bg-white p-4 rounded-2xl border-2 border-emerald-200">
+                        <label for="action-plan" class="block text-sm sm:text-base font-extrabold text-slate-800 mb-1.5">
+                            “Apakah tindakan yang akan kamu lakukan untuk memastikan azam ini berjaya dilaksanakan?”
+                        </label>
+                        <textarea id="action-plan" rows="2" oninput="evaluateJournalProgress()" placeholder="Contoh: Saya akan menampal nota peringatan doa menaiki kenderaan di dalam beg sekolah dan saling mengingatkan ahli keluarga..." class="w-full rounded-xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none p-2.5 text-sm sm:text-base font-semibold text-slate-800"></textarea>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Butang Selesai Jurnal & Ke Bahagian Penutup -->
+            <div class="mt-8 pt-5 border-t-2 border-slate-200 flex flex-col items-center text-center">
+                <p id="journal-guide-text" class="text-sm sm:text-base font-bold text-slate-600 mb-3">
+                    Lengkapkan semua catatan refleksi di atas untuk menamatkan perjalanan muhasabah kamu.
+                </p>
+                <button id="btn-complete-journal" onclick="finishJournal()" class="btn-adventure bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 text-white text-lg sm:text-xl font-extrabold px-8 py-4 rounded-2xl flex items-center gap-3">
+                    <span>🏅</span>
+                    <span>Selesai Muhasabah & Terima Lencana!</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- BAHAGIAN 3: PENUTUP – MUSAFIR BERADAB, AKHLAK TERPUJI!          -->
+        <!-- =============================================================== -->
+        <section id="station-3" class="hidden bg-white/95 rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-amber-300 text-center">
+            <span class="inline-block bg-amber-100 text-amber-900 font-extrabold px-4 py-1 rounded-full text-xs sm:text-sm mb-2 border border-amber-300">
+                BAHAGIAN 3: PENUTUP & PENGIKTIRAFAN
+            </span>
+
+            <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-slate-800 leading-tight mb-2">
+                MUSAFIR BERADAB, AKHLAK TERPUJI! 🌟
+            </h2>
+
+            <p class="text-lg sm:text-2xl font-extrabold text-amber-600 mb-5">
+                “ILMU TANPA AMALAN IBARAT PERJALANAN TANPA HALUAN!”
+            </p>
+
+            <!-- Ilustrasi Kartun 2D: Dua Kanak-kanak Muslim Berdiri Yakin & Ceria di Hadapan Bas dan Kereta -->
+            <div class="max-w-2xl mx-auto bg-gradient-to-b from-sky-100 via-emerald-50 to-amber-100 rounded-3xl p-4 sm:p-5 border-4 border-white shadow-md mb-6">
+                <svg viewBox="0 0 540 260" class="w-full h-auto animate-float" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Matahari & Awan -->
+                    <circle cx="60" cy="45" r="24" fill="#fde047"/>
+                    <circle cx="60" cy="45" r="18" fill="#facc15"/>
+                    <circle cx="430" cy="42" r="18" fill="#ffffff" opacity="0.9"/>
+                    <circle cx="452" cy="38" r="22" fill="#ffffff" opacity="0.9"/>
+                    <circle cx="475" cy="45" r="16" fill="#ffffff" opacity="0.9"/>
+
+                    <!-- BAS PASTEL MODEN (LATAR BELAKANG KIRI) -->
+                    <g transform="translate(20, 48)">
+                        <rect x="10" y="15" width="220" height="125" rx="22" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+                        <!-- Cermin Tingkap Bas -->
+                        <rect x="24" y="32" width="52" height="45" rx="8" fill="#e0f2fe"/>
+                        <rect x="84" y="32" width="52" height="45" rx="8" fill="#e0f2fe"/>
+                        <rect x="144" y="32" width="72" height="45" rx="8" fill="#e0f2fe"/>
+                        <!-- Jalur Oren & Kuning -->
+                        <rect x="12" y="92" width="216" height="14" fill="#fb923c"/>
+                        <!-- Lampu & Tayar Bas -->
+                        <circle cx="215" cy="120" r="7" fill="#fef08a"/>
+                        <circle cx="60" cy="142" r="22" fill="#1e293b"/>
+                        <circle cx="60" cy="142" r="10" fill="#cbd5e1"/>
+                        <circle cx="175" cy="142" r="22" fill="#1e293b"/>
+                        <circle cx="175" cy="142" r="10" fill="#cbd5e1"/>
+                    </g>
+
+                    <!-- KERETA PASTEL COMEL (LATAR BELAKANG KANAN) -->
+                    <g transform="translate(310, 78)">
+                        <path d="M40,48 L68,12 L145,12 L172,48 Z" fill="#34d399" stroke="#059669" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M72,18 L104,18 L104,44 L50,44 Z" fill="#ecfdf5"/>
+                        <path d="M112,18 L142,18 L160,44 L112,44 Z" fill="#ecfdf5"/>
+                        <rect x="12" y="45" width="188" height="48" rx="18" fill="#10b981" stroke="#047857" stroke-width="3"/>
+                        <rect x="16" y="66" width="180" height="8" rx="4" fill="#fde047"/>
+                        <circle cx="22" cy="60" r="6" fill="#fef08a"/>
+                        <circle cx="56" cy="95" r="20" fill="#1e293b"/>
+                        <circle cx="56" cy="95" r="9" fill="#cbd5e1"/>
+                        <circle cx="156" cy="95" r="20" fill="#1e293b"/>
+                        <circle cx="156" cy="95" r="9" fill="#cbd5e1"/>
+                    </g>
+
+                    <!-- DUA MURID MUSLIM BERDIRI YAKIN & CERIA DI HADAPAN (TENGAH) -->
+                    <!-- Murid Lelaki -->
+                    <g transform="translate(182, 85)">
+                        <path d="M22,95 Q52,85 82,95 L90,152 L14,152 Z" fill="#0284c7" stroke="#0369a1" stroke-width="2.5"/>
+                        <rect x="18" y="130" width="68" height="22" rx="4" fill="#fde047"/>
+                        <circle cx="52" cy="64" r="28" fill="#fed7aa"/>
+                        <!-- Songkok -->
+                        <path d="M26,48 Q52,40 78,48 L74,28 Q52,24 30,28 Z" fill="#1e293b"/>
+                        <!-- Mata & Senyum Yakin -->
+                        <circle cx="43" cy="62" r="3.5" fill="#1e293b"/>
+                        <circle cx="61" cy="62" r="3.5" fill="#1e293b"/>
+                        <path d="M44,73 Q52,82 60,73 Z" fill="#f43f5e"/>
+                        <!-- Tangan Gaya Yakin (Ibu Jari Naik / Melambai) -->
+                        <path d="M18,100 Q4,82 12,64" fill="none" stroke="#0284c7" stroke-width="10" stroke-linecap="round"/>
+                        <circle cx="12" cy="62" r="6" fill="#fed7aa"/>
+                    </g>
+
+                    <!-- Murid Perempuan Bertudung -->
+                    <g transform="translate(268, 85)">
+                        <path d="M18,64 C18,28 86,28 86,64 C90,102 92,130 80,142 C62,150 42,150 24,142 C12,130 14,102 18,64 Z" fill="#fb923c" stroke="#ea580c" stroke-width="2.5"/>
+                        <circle cx="52" cy="66" r="26" fill="#fed7aa"/>
+                        <circle cx="43" cy="64" r="3.5" fill="#1e293b"/>
+                        <circle cx="61" cy="64" r="3.5" fill="#1e293b"/>
+                        <path d="M44,75 Q52,84 60,75 Z" fill="#f43f5e"/>
+                        <!-- Tangan Gaya Yakin -->
+                        <path d="M84,102 Q98,84 90,66" fill="none" stroke="#fb923c" stroke-width="10" stroke-linecap="round"/>
+                        <circle cx="90" cy="64" r="6" fill="#fed7aa"/>
+                    </g>
+
+                    <!-- Jalan & Laluan Hijau -->
+                    <rect x="10" y="234" width="520" height="14" rx="7" fill="#86efac"/>
+                </svg>
+            </div>
+
+            <!-- Mesej Penutup -->
+            <div class="max-w-2xl mx-auto bg-sky-50 rounded-3xl p-5 sm:p-6 border-3 border-sky-200 mb-6">
+                <p class="text-base sm:text-xl font-bold text-slate-800 leading-relaxed">
+                    “Setiap adab yang diamalkan mencerminkan keperibadian seorang Muslim. Jadilah musafir yang bukan sahaja bijak membuat keputusan, malah prihatin dan bertanggungjawab terhadap orang lain.”
+                </p>
+            </div>
+
+            <!-- Lencana Khas -->
+            <div class="animate-medal inline-block bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 p-2.5 rounded-3xl shadow-xl border-4 border-white mb-6">
+                <div class="bg-white rounded-2xl px-6 sm:px-10 py-4 border-3 border-amber-400 flex flex-col sm:flex-row items-center gap-3">
+                    <span class="text-4xl sm:text-5xl">🏅</span>
+                    <div class="text-center sm:text-left">
+                        <span class="block text-xs font-extrabold uppercase tracking-widest text-amber-600">Lencana Khas Pencapaian</span>
+                        <span class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900">
+                            SAYA MUSAFIR BERADAB, SAYA BERTANGGUNGJAWAB!
+                        </span>
+                    </div>
+                    <span class="text-4xl sm:text-5xl">🧭</span>
+                </div>
+            </div>
+
+            <!-- Ringkasan Cabaran 7 Hari Murid -->
+            <div id="summary-challenge-box" class="hidden max-w-2xl mx-auto bg-emerald-50 border-3 border-emerald-300 rounded-3xl p-5 mb-6 text-left">
+                <h3 class="text-sm sm:text-base font-extrabold text-emerald-900 mb-2 flex items-center gap-2">
+                    <span>🗓️</span> Rekod Cabaran 7 Hari Musafir Beradab Kamu:
+                </h3>
+                <ul id="summary-challenge-list" class="list-disc list-inside text-xs sm:text-sm font-bold text-slate-700 space-y-1 mb-3"></ul>
+                <p id="summary-action-plan" class="text-xs sm:text-sm font-extrabold text-emerald-800 bg-white p-3 rounded-xl border border-emerald-200"></p>
+            </div>
+
+            <!-- Butang Ulang Semula -->
+            <div>
+                <button onclick="resetFullJourney()" class="btn-adventure bg-sky-500 hover:bg-sky-600 text-white text-base sm:text-lg font-extrabold px-7 py-3.5 rounded-2xl inline-flex items-center gap-2">
+                    <span>🔄</span>
+                    <span>Mula Semula Perjalanan Muhasabah</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pengaki -->
+    <footer class="w-full max-w-5xl text-center text-xs sm:text-sm font-bold text-slate-600 mt-5">
+        Pendidikan Islam Tahun 5 • Adab Menaiki Kenderaan • Muhasabah Musafir: Nilai, Fikir dan Bertindak!
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- SKRIP INTERAKTIF, TANDATANGAN DIGITAL, JURNAL & AUDIO               -->
+    <!-- =================================================================== -->
+    <script>
+        // ==========================================
+        // 1. KEADAAN & DATA BAHAN
+        // ==========================================
+        const state = {
+            currentStation: 1,
+            visibleClauses: 1, // Mula dengan pembuka ikrar (clause-0)
+            isReading: false,
+            hasSignature: false,
+            ikrarSubmitted: false,
+            sfxEnabled: true,
+            musicEnabled: false,
+            selectedScale: null,
+            selectedChallenges: new Set()
+        };
+
+        const ikrarLines = [
+            "Dengan penuh kesedaran dan tanggungjawab, saya berikrar untuk:",
+            "Satu. Sentiasa merancang perjalanan dengan teliti.",
+            "Dua. Mengamalkan bacaan Bismillah dan doa menaiki kenderaan.",
+            "Tiga. Mengutamakan keselamatan diri dan orang lain.",
+            "Empat. Menghormati serta membantu golongan yang memerlukan.",
+            "Lima. Menjaga kebersihan dan kemudahan pengangkutan awam.",
+            "Enam. Mengamalkan sikap sabar, berdisiplin dan tidak berebut-rebut.",
+            "Saya bertekad untuk menjadi musafir yang beradab, prihatin dan bertanggungjawab serta menjadikan setiap perjalanan sebagai peluang mengamalkan ajaran Islam."
+        ];
+
+        const selfScaleOptions = [
+            {
+                id: 'sc_1',
+                icon: "🌟",
+                text: "Saya sentiasa mengamalkan adab menaiki kenderaan.",
+                feedback: "Alhamdulillah! Istiqamah dalam beradab adalah tanda keimanan dan akhlak terpuji. Teruskan menjadi contoh teladan kepada rakan-rakan!"
+            },
+            {
+                id: 'sc_2',
+                icon: "😊",
+                text: "Saya kerap mengamalkannya tetapi masih perlu memperbaiki diri.",
+                feedback: "Muhasabah yang sangat jujur! Kesedaran untuk sentiasa memperbaiki diri adalah ciri seorang musafir yang bijak."
+            },
+            {
+                id: 'sc_3',
+                icon: "🌱",
+                text: "Saya mengetahui adab tersebut tetapi belum konsisten mengamalkannya.",
+                feedback: "Tahniah kerana berani menilai diri dengan ikhlas! Ilmu yang kamu miliki adalah benih yang baik—mari suburkannya melalui cabaran 7 hari di bawah."
+            }
+        ];
+
+        const sevenDayChallenges = [
+            "Membaca Bismillah sebelum menaiki kenderaan.",
+            "Membaca doa menaiki kenderaan.",
+            "Memakai tali pinggang keledar.",
+            "Memberikan tempat duduk kepada golongan yang memerlukan.",
+            "Menjaga kebersihan kenderaan.",
+            "Tidak berebut-rebut ketika menaiki kenderaan.",
+            "Mengingatkan orang lain secara sopan tentang adab menaiki kenderaan."
+        ];
+
+        // ==========================================
+        // 2. SISTEM AUDIO (TONE.JS & SPEECH SYNTHESIS)
+        // ==========================================
+        let musicLoop = null;
+        let musicSynth = null;
+
+        async function unlockAudio() {
+            if (Tone.context.state !== 'running') {
+                await Tone.start();
+            }
+        }
+
+        async function playSfx(type = 'tap') {
+            if (!state.sfxEnabled) return;
+            try {
+                await unlockAudio();
+                const synth = new Tone.Synth({
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.01, decay: 0.14, sustain: 0, release: 0.1 }
+                }).toDestination();
+                synth.volume.value = -9;
+
+                const now = Tone.now();
+                if (type === 'tap') {
+                    synth.triggerAttackRelease("E5", "16n", now);
+                } else if (type === 'step') {
+                    synth.triggerAttackRelease("G5", "16n", now);
+                } else if (type === 'stamp') {
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("G5", "8n", now + 0.08);
+                } else if (type === 'triumph') {
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                    synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                    synth.triggerAttackRelease("C6", "4n", now + 0.3);
+                }
+            } catch (e) {
+                console.warn("Audio tidak aktif:", e);
+            }
+        }
+
+        async function toggleBackgroundMusic() {
+            await unlockAudio();
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-label');
+
+            if (!state.musicEnabled) {
+                if (!musicSynth) {
+                    musicSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.15, decay: 0.4, sustain: 0.3, release: 1.2 }
+                    }).toDestination();
+                    musicSynth.volume.value = -20; // Tenang dan memberi inspirasi
+
+                    const melody = [
+                        "C4", "G4", "E4", "G4",
+                        "A4", "G4", "E4", "D4",
+                        "F4", "A4", "G4", "E4",
+                        "D4", "E4", "C4", null
+                    ];
+                    let i = 0;
+                    musicLoop = new Tone.Loop((time) => {
+                        const note = melody[i % melody.length];
+                        if (note) musicSynth.triggerAttackRelease(note, "4n", time);
+                        i++;
+                    }, "2n");
+                }
+                Tone.Transport.bpm.value = 96;
+                musicLoop.start(0);
+                Tone.Transport.start();
+                state.musicEnabled = true;
+                icon.textContent = "🎶";
+                label.textContent = "Muzik: Buka";
+                playSfx('tap');
+            } else {
+                musicLoop.stop();
+                Tone.Transport.stop();
+                state.musicEnabled = false;
+                icon.textContent = "🎵";
+                label.textContent = "Muzik: Tutup";
+            }
+        }
+
+        function toggleSoundEffects() {
+            state.sfxEnabled = !state.sfxEnabled;
+            const icon = document.getElementById('sfx-icon');
+            const label = document.getElementById('sfx-label');
+            if (state.sfxEnabled) {
+                icon.textContent = "🔊";
+                label.textContent = "Bunyi: Buka";
+                playSfx('tap');
+            } else {
+                icon.textContent = "🔇";
+                label.textContent = "Bunyi: Tutup";
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            }
+        }
+
+        // ==========================================
+        // 3. BAHAGIAN 1: IKRAR BERPERINGKAT & TANDATANGAN
+        // ==========================================
+        function revealNextClause() {
+            playSfx('step');
+            if (state.visibleClauses < ikrarLines.length) {
+                const el = document.getElementById(`clause-${state.visibleClauses}`);
+                if (el) el.classList.add('shown');
+                state.visibleClauses++;
+                document.getElementById('ikrar-progress-badge').textContent = `Baris ${state.visibleClauses} / ${ikrarLines.length}`;
+            }
+        }
+
+        function revealAllClauses(playSound = false) {
+            if (playSound) playSfx('tap');
+            for (let i = 0; i < ikrarLines.length; i++) {
+                const el = document.getElementById(`clause-${i}`);
+                if (el) el.classList.add('shown');
+            }
+            state.visibleClauses = ikrarLines.length;
+            document.getElementById('ikrar-progress-badge').textContent = `Semua ${ikrarLines.length} Baris Dipaparkan`;
+        }
+
+        function playIkrarSequence() {
+            playSfx('tap');
+            const label = document.getElementById('read-ikrar-label');
+            const icon = document.getElementById('read-ikrar-icon');
+            const badge = document.getElementById('ikrar-progress-badge');
+
+            if (state.isReading) {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                state.isReading = false;
+                clearSpeakingHighlight();
+                label.textContent = "DENGAR BACAAN IKRAR";
+                icon.textContent = "🔊";
+                badge.textContent = "Bacaan Dihentikan";
+                return;
+            }
+
+            // Tetapkan semula paparan berperingkat supaya murid melihat kemunculan setiap isi
+            for (let i = 1; i < ikrarLines.length; i++) {
+                const el = document.getElementById(`clause-${i}`);
+                if (el) el.classList.remove('shown', 'speaking');
+            }
+
+            state.isReading = true;
+            label.textContent = "HENTI BACAAN";
+            icon.textContent = "⏹️";
+
+            let idx = 0;
+            function readNext() {
+                if (!state.isReading || idx >= ikrarLines.length) {
+                    clearSpeakingHighlight();
+                    revealAllClauses(false);
+                    state.isReading = false;
+                    label.textContent = "DENGAR BACAAN IKRAR";
+                    icon.textContent = "🔊";
+                    badge.textContent = "Selesai Dibaca ✓";
+                    return;
+                }
+
+                clearSpeakingHighlight();
+                const el = document.getElementById(`clause-${idx}`);
+                if (el) el.classList.add('shown', 'speaking');
+                state.visibleClauses = Math.max(state.visibleClauses, idx + 1);
+                badge.textContent = `Membaca Baris ${idx + 1} / ${ikrarLines.length}`;
+
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(ikrarLines[idx]);
+                    const voices = window.speechSynthesis.getVoices();
+                    const msVoice = voices.find(v => v.lang.includes('ms') || v.lang.includes('id'));
+                    if (msVoice) utter.voice = msVoice;
+                    utter.lang = 'ms-MY';
+                    utter.pitch = 1.12;
+                    utter.rate = 0.95;
+
+                    utter.onend = () => { idx++; readNext(); };
+                    utter.onerror = () => { idx++; readNext(); };
+                    window.speechSynthesis.speak(utter);
+                } else {
+                    playSfx('step');
+                    setTimeout(() => { idx++; readNext(); }, 1800);
+                }
+            }
+
+            readNext();
+        }
+
+        function clearSpeakingHighlight() {
+            for (let i = 0; i < ikrarLines.length; i++) {
+                const el = document.getElementById(`clause-${i}`);
+                if (el) el.classList.remove('speaking');
+            }
+        }
+
+        // Kanvas Tandatangan Digital & Cap Tangan
+        let sigCanvas, sigCtx, isDrawing = false;
+
+        function initSignaturePad() {
+            sigCanvas = document.getElementById('signature-pad');
+            sigCtx = sigCanvas.getContext('2d');
+
+            function resizeCanvas() {
+                const rect = sigCanvas.parentElement.getBoundingClientRect();
+                sigCanvas.width = rect.width;
+                sigCanvas.height = rect.height;
+                sigCtx.lineWidth = 3;
+                sigCtx.lineCap = 'round';
+                sigCtx.strokeStyle = '#0369a1';
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            function getCoords(e) {
+                const rect = sigCanvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            }
+
+            function startDraw(e) {
+                isDrawing = true;
+                state.hasSignature = true;
+                document.getElementById('sig-placeholder').classList.add('hidden');
+                const pos = getCoords(e);
+                sigCtx.beginPath();
+                sigCtx.moveTo(pos.x, pos.y);
+            }
+
+            function draw(e) {
+                if (!isDrawing) return;
+                if (e.cancelable) e.preventDefault();
+                const pos = getCoords(e);
+                sigCtx.lineTo(pos.x, pos.y);
+                sigCtx.stroke();
+            }
+
+            function endDraw() {
+                isDrawing = false;
+            }
+
+            sigCanvas.addEventListener('mousedown', startDraw);
+            sigCanvas.addEventListener('mousemove', draw);
+            window.addEventListener('mouseup', endDraw);
+
+            sigCanvas.addEventListener('touchstart', startDraw, { passive: false });
+            sigCanvas.addEventListener('touchmove', draw, { passive: false });
+            sigCanvas.addEventListener('touchend', endDraw);
+        }
+
+        function stampHandprint() {
+            playSfx('stamp');
+            state.hasSignature = true;
+            document.getElementById('sig-placeholder').classList.add('hidden');
+
+            const w = sigCanvas.width;
+            const h = sigCanvas.height;
+            sigCtx.clearRect(0, 0, w, h);
+
+            // Lukis ikon cap tangan digital yang kemas di tengah kanvas
+            const cx = w / 2;
+            const cy = h / 2 + 6;
+            sigCtx.fillStyle = 'rgba(14, 165, 233, 0.25)';
+            sigCtx.strokeStyle = '#0284c7';
+            sigCtx.lineWidth = 2;
+
+            // Tapak tangan
+            sigCtx.beginPath();
+            sigCtx.roundRect(cx - 16, cy - 8, 32, 26, 10);
+            sigCtx.fill();
+            sigCtx.stroke();
+
+            // Jari-jari
+            const fingers = [
+                { dx: -14, dy: -22, h: 16 },
+                { dx: -5, dy: -28, h: 21 },
+                { dx: 4, dy: -26, h: 19 },
+                { dx: 13, dy: -20, h: 14 }
+            ];
+            fingers.forEach(f => {
+                sigCtx.beginPath();
+                sigCtx.roundRect(cx + f.dx - 3, cy + f.dy, 6, f.h, 3);
+                sigCtx.fill();
+                sigCtx.stroke();
+            });
+
+            // Teks pengesahan kecil di sebelah cap tangan
+            sigCtx.fillStyle = '#0369a1';
+            sigCtx.font = 'bold 13px Plus Jakarta Sans, sans-serif';
+            sigCtx.fillText('✓ Cap Tangan Komitmen Musafir', cx + 28, cy + 4);
+        }
+
+        function clearSignaturePad() {
+            playSfx('tap');
+            sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+            state.hasSignature = false;
+            document.getElementById('sig-placeholder').classList.remove('hidden');
+        }
+
+        function submitIkrar(event) {
+            revealAllClauses(false);
+            if (state.isReading && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                state.isReading = false;
+                clearSpeakingHighlight();
+                document.getElementById('read-ikrar-label').textContent = "DENGAR BACAAN IKRAR";
+                document.getElementById('read-ikrar-icon').textContent = "🔊";
+            }
+
+            // Jika murid belum melukis tandatangan, berikan cap tangan automatik sebagai simbol komitmen
+            if (!state.hasSignature) {
+                stampHandprint();
+            }
+
+            state.ikrarSubmitted = true;
+            playSfx('triumph');
+            spawnSparkles(event);
+
+            document.getElementById('badge-done-1').classList.remove('hidden');
+            const banner = document.getElementById('ikrar-medal-banner');
+            banner.classList.remove('hidden');
+            banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            if (state.sfxEnabled && 'speechSynthesis' in window) {
+                const utter = new SpeechSynthesisUtterance("Komitmen diterima! Buktikan melalui amalan sebenar.");
+                utter.lang = 'ms-MY';
+                utter.pitch = 1.12;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        // ==========================================
+        // 4. BAHAGIAN 2: JURNAL REFLEKSI KBAT
+        // ==========================================
+        function initJournalWidgets() {
+            // Bina skala penilaian kendiri Refleksi 3
+            const scaleContainer = document.getElementById('scale-options');
+            scaleContainer.innerHTML = '';
+            selfScaleOptions.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `btn-${opt.id}`;
+                btn.className = "select-card bg-white p-4 rounded-2xl flex flex-col items-center text-center gap-2 font-bold text-sm sm:text-base text-slate-800";
+                btn.onclick = () => selectSelfScale(opt);
+                btn.innerHTML = `
+                    <span class="text-3xl">${opt.icon}</span>
+                    <span>${opt.text}</span>
+                `;
+                scaleContainer.appendChild(btn);
+            });
+
+            // Bina senarai cabaran 7 hari Refleksi 4
+            const challengeContainer = document.getElementById('challenge-list');
+            challengeContainer.innerHTML = '';
+            sevenDayChallenges.forEach((text, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `chal-${index}`;
+                btn.className = "select-card bg-white p-3.5 rounded-2xl flex items-center gap-3 text-left font-bold text-xs sm:text-sm text-slate-800";
+                btn.onclick = () => toggleChallengeItem(index, text);
+                btn.innerHTML = `
+                    <span id="chal-icon-${index}" class="w-6 h-6 rounded-lg bg-slate-100 border-2 border-slate-300 flex items-center justify-center text-xs shrink-0">⬜</span>
+                    <span>${text}</span>
+                `;
+                challengeContainer.appendChild(btn);
+            });
+        }
+
+        function selectSelfScale(opt) {
+            playSfx('step');
+            state.selectedScale = opt.id;
+            selfScaleOptions.forEach(x => document.getElementById(`btn-${x.id}`).classList.remove('active'));
+            document.getElementById(`btn-${opt.id}`).classList.add('active');
+
+            document.getElementById('scale-fb-icon').textContent = opt.icon;
+            document.getElementById('scale-fb-text').textContent = opt.feedback;
+            document.getElementById('scale-feedback').classList.remove('hidden');
+
+            evaluateJournalProgress();
+        }
+
+        function toggleChallengeItem(index, text) {
+            const btn = document.getElementById(`chal-${index}`);
+            const icon = document.getElementById(`chal-icon-${index}`);
+            if (state.selectedChallenges.has(text)) {
+                state.selectedChallenges.delete(text);
+                btn.classList.remove('active');
+                icon.textContent = "⬜";
+                playSfx('tap');
+            } else {
+                state.selectedChallenges.add(text);
+                btn.classList.add('active');
+                icon.textContent = "✅";
+                playSfx('step');
+            }
+            evaluateJournalProgress();
+        }
+
+        function evaluateJournalProgress() {
+            // Semak Refleksi 1 (4 ruang jawapan)
+            const a1 = document.getElementById('adab-1').value.trim().length >= 5;
+            const a2 = document.getElementById('adab-2').value.trim().length >= 5;
+            const a3 = document.getElementById('adab-3').value.trim().length >= 5;
+            const a4 = document.getElementById('adab-4').value.trim().length >= 5;
+            const j1Count = [a1, a2, a3, a4].filter(Boolean).length;
+            const j1Status = document.getElementById('j1-status');
+            j1Status.textContent = `${j1Count} / 4 catatan adab & sebab`;
+            if (j1Count === 4) {
+                j1Status.className = "text-xs sm:text-sm font-extrabold bg-emerald-500 text-white px-3 py-1 rounded-full";
+                document.getElementById('j1-feedback').classList.remove('hidden');
+            } else {
+                j1Status.className = "text-xs sm:text-sm font-extrabold bg-white text-sky-800 px-3 py-1 rounded-full border border-sky-200";
+                document.getElementById('j1-feedback').classList.add('hidden');
+            }
+
+            // Semak Refleksi 2 (3 persoalan situasi)
+            const s1 = document.getElementById('sit-1').value.trim().length >= 5;
+            const s2 = document.getElementById('sit-2').value.trim().length >= 5;
+            const s3 = document.getElementById('sit-3').value.trim().length >= 5;
+            const j2Count = [s1, s2, s3].filter(Boolean).length;
+            const j2Status = document.getElementById('j2-status');
+            j2Status.textContent = `${j2Count} / 3 persoalan dijawab`;
+            if (j2Count === 3) {
+                j2Status.className = "text-xs sm:text-sm font-extrabold bg-emerald-500 text-white px-3 py-1 rounded-full";
+                document.getElementById('j2-feedback').classList.remove('hidden');
+            } else {
+                j2Status.className = "text-xs sm:text-sm font-extrabold bg-white text-orange-800 px-3 py-1 rounded-full border border-orange-200";
+                document.getElementById('j2-feedback').classList.add('hidden');
+            }
+
+            // Semak Refleksi 3 (Skala + sikap diperbaiki)
+            const att = document.getElementById('attitude-improve').value.trim().length >= 4;
+            const j3Done = Boolean(state.selectedScale) && att;
+            const j3Status = document.getElementById('j3-status');
+            if (j3Done) {
+                j3Status.textContent = "Lengkap ✓";
+                j3Status.className = "text-xs sm:text-sm font-extrabold bg-emerald-500 text-white px-3 py-1 rounded-full";
+            } else {
+                j3Status.textContent = "Pilih skala & tulis sikap";
+                j3Status.className = "text-xs sm:text-sm font-extrabold bg-white text-amber-800 px-3 py-1 rounded-full border border-amber-200";
+            }
+
+            // Semak Refleksi 4 (Min. 1 amalan ditanda + pelan tindakan)
+            const act = document.getElementById('action-plan').value.trim().length >= 5;
+            const chalCount = state.selectedChallenges.size;
+            const j4Done = chalCount >= 1 && act;
+            const j4Status = document.getElementById('j4-status');
+            j4Status.textContent = `${chalCount} amalan ditanda${act ? ' • Pelan ditulis ✓' : ''}`;
+            if (j4Done) {
+                j4Status.className = "text-xs sm:text-sm font-extrabold bg-emerald-500 text-white px-3 py-1 rounded-full";
+            } else {
+                j4Status.className = "text-xs sm:text-sm font-extrabold bg-white text-emerald-800 px-3 py-1 rounded-full border border-emerald-200";
+            }
+
+            const allComplete = (j1Count === 4) && (j2Count === 3) && j3Done && j4Done;
+            const guide = document.getElementById('journal-guide-text');
+            if (allComplete) {
+                guide.textContent = "Syabas! Semua empat bahagian jurnal muhasabah telah lengkap. Klik butang di bawah untuk melihat lencana khas kamu!";
+                guide.className = "text-sm sm:text-base font-extrabold text-emerald-700 mb-3";
+            } else {
+                const remaining = [];
+                if (j1Count < 4) remaining.push("Refleksi 1 (4 adab & sebab)");
+                if (j2Count < 3) remaining.push("Refleksi 2 (3 jawapan situasi)");
+                if (!j3Done) remaining.push("Refleksi 3 (skala & sikap)");
+                if (!j4Done) remaining.push("Refleksi 4 (tanda amalan & tindakan)");
+                guide.textContent = `Sila lengkapkan: ${remaining.join(", ")}.`;
+                guide.className = "text-xs sm:text-sm font-bold text-slate-600 mb-3";
+            }
+
+            return { allComplete, j1Count, j2Count, j3Done, j4Done };
+        }
+
+        function finishJournal() {
+            const check = evaluateJournalProgress();
+            if (!check.allComplete) {
+                playSfx('tap');
+                if (check.j1Count < 4) document.getElementById('journal-1').scrollIntoView({ behavior: 'smooth' });
+                else if (check.j2Count < 3) document.getElementById('journal-2').scrollIntoView({ behavior: 'smooth' });
+                else if (!check.j3Done) document.getElementById('journal-3').scrollIntoView({ behavior: 'smooth' });
+                else if (!check.j4Done) document.getElementById('journal-4').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            document.getElementById('badge-done-2').classList.remove('hidden');
+            document.getElementById('badge-done-3').classList.remove('hidden');
+
+            // Paparkan ringkasan cabaran 7 hari murid di halaman penutup
+            const sumBox = document.getElementById('summary-challenge-box');
+            const sumList = document.getElementById('summary-challenge-list');
+            const sumPlan = document.getElementById('summary-action-plan');
+
+            sumList.innerHTML = '';
+            state.selectedChallenges.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                sumList.appendChild(li);
+            });
+            sumPlan.textContent = `Pelan Tindakan Saya: “${document.getElementById('action-plan').value.trim()}”`;
+            sumBox.classList.remove('hidden');
+
+            goToStation(3);
+            playSfx('triumph');
+            spawnSparkles(null);
+        }
+
+        // ==========================================
+        // 5. NAVIGASI PETA PERJALANAN & PARTIKEL
+        // ==========================================
+        function goToStation(num) {
+            playSfx('tap');
+            state.currentStation = num;
+
+            document.getElementById('station-1').classList.add('hidden');
+            document.getElementById('station-2').classList.add('hidden');
+            document.getElementById('station-3').classList.add('hidden');
+            document.getElementById(`station-${num}`).classList.remove('hidden');
+
+            const titles = {
+                1: "Stesen 1 daripada 3: Komitmen Ikrar Kendiri",
+                2: "Stesen 2 daripada 3: Jurnal Refleksi & Muhasabah",
+                3: "Stesen 3 daripada 3: Penutup & Lencana Pencapaian"
+            };
+            document.getElementById('route-status-label').textContent = titles[num];
+
+            [1, 2, 3].forEach(n => {
+                const btn = document.getElementById(`station-btn-${n}`);
+                if (n === num) {
+                    btn.className = "flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-sky-500 text-white shadow-sm transition-all";
+                } else {
+                    btn.className = "flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all";
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function spawnSparkles(event) {
+            const icons = ['🌟', '✨', '🧭', '🏅', '💚'];
+            const x = event ? event.clientX : window.innerWidth / 2;
+            const y = event ? event.clientY : window.innerHeight / 2;
+
+            for (let i = 0; i < 24; i++) {
+                const el = document.createElement('div');
+                el.className = 'sparkle-particle text-2xl sm:text-3xl';
+                el.textContent = icons[i % icons.length];
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+
+                const angle = (Math.PI * 2 * i) / 24;
+                const dist = 75 + Math.random() * 170;
+                el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                el.style.setProperty('--ty', `${Math.sin(angle) * dist - 35}px`);
+
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1300);
+            }
+        }
+
+        function resetFullJourney() {
+            playSfx('tap');
+            state.ikrarSubmitted = false;
+            state.selectedScale = null;
+            state.selectedChallenges.clear();
+
+            document.getElementById('ikrar-medal-banner').classList.add('hidden');
+            document.getElementById('badge-done-1').classList.add('hidden');
+            document.getElementById('badge-done-2').classList.add('hidden');
+            document.getElementById('badge-done-3').classList.add('hidden');
+            clearSignaturePad();
+
+            ['adab-1', 'adab-2', 'adab-3', 'adab-4', 'sit-1', 'sit-2', 'sit-3', 'attitude-improve', 'action-plan'].forEach(id => {
+                document.getElementById(id).value = "";
+            });
+
+            document.getElementById('scale-feedback').classList.add('hidden');
+            initJournalWidgets();
+            evaluateJournalProgress();
+            goToStation(1);
+        }
+
+        window.onload = function() {
+            initSignaturePad();
+            initJournalWidgets();
+            evaluateJournalProgress();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+            }
+        };
+    </script>
+</body>
+</html>
